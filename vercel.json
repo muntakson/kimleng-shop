@@ -1,0 +1,74 @@
+{
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "framework": "nextjs",
+  "git": {
+    "deploymentEnabled": {
+      "main": true
+    }
+  },
+  "env": {
+    "NEXT_PUBLIC_SUPABASE_URL": {
+      "type": "string",
+      "value": ""
+    },
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": {
+      "type": "string",
+      "value": ""
+    },
+    "SUPABASE_SERVICE_ROLE_KEY": {
+      "type": "secret"
+    },
+    "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY": {
+      "type": "string",
+      "value": ""
+    },
+    "STRIPE_SECRET_KEY": {
+      "type": "secret"
+    },
+    "STRIPE_WEBHOOK_SECRET": {
+      "type": "secret"
+    },
+    "NEXT_PUBLIC_APP_URL": {
+      "type": "string",
+      "value": "https://shop.kimleng.org"
+    },
+    "RESEND_API_KEY": {
+      "type": "secret"
+    },
+    "UPSTASH_REDIS_REST_URL": {
+      "type": "string"
+    },
+    "UPSTASH_REDIS_REST_TOKEN": {
+      "type": "secret"
+    }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
+  ]
+}
